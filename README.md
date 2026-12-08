@@ -67,3 +67,5 @@ The biggest change in the two weeks to 8 December was account failover. A window
 The phone got most of the rest. A long press now selects text the way iOS does. The session list answers "not modified" when nothing changed; before that, an idle phone downloaded 4.3 MB every 15 seconds. A new check renders the same live list at four screen sizes and scores each one.
 
 The project started on 18 September 2026. It has 1,992 commits, about 166 a week over the last twelve weeks (counted on 8 December), and 497 test files. I use it every day. The source is private for now.
+
+Text and images © 2026 OddLab. All rights reserved.
