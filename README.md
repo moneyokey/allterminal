@@ -6,7 +6,7 @@ One private link that opens every live terminal on every machine I own. I built 
   <img src="docs/demo.gif" width="300" alt="Phone: session list, starting a Claude Code session on the Windows PC, and the agent's reply">
 </p>
 
-The recording above is made from real screens of the end-to-end phone test, run on 8 December 2026 at phone size. It opens the session list, starts Claude Code on the Windows PC, sends a prompt, and gets the reply about 30 seconds later. Internal counts and file paths are blurred.
+The recording above is made from real screens of the full phone test, run on 8 December 2026 at phone size. It opens the session list, starts Claude Code on the Windows PC, sends a prompt, and gets the reply about 30 seconds later. Internal counts and file paths are blurred.
 
 ## The problem
 
