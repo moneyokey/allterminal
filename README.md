@@ -33,18 +33,21 @@ Upgrading the host means starting a new one next to it. New sessions go to the n
   <img src="docs/new-session.png" width="260" alt="New session screen: pick a machine, an agent and a model">
 </p>
 
-## Measured
+## Scorecard
 
-An hourly job drives a phone-sized browser through the main paths. These numbers come from its log for 1 to 8 December 2026.
+Eight checks decide whether AllTerminal is good enough to sell. I wrote the goals before measuring, and a check passes only if it holds for 7 days in a row. Most results come from an hourly job that drives a phone-sized browser through the main paths; G7 comes from the failure log the app writes during real use, and G8 from a daily chat test that runs the whole path from phone to agent. Window: 1 to 7 December 2026.
 
-| Check | Result |
-|---|---|
-| Ctrl+C stops a running command | 119 of 119 runs |
-| Korean input arrives intact | 116 of 119 runs |
-| Typed key appears on screen, median | 48 ms |
-| Session list on first open | 2.0 s median, 6.5 s at p95 |
-| Minutes the PC was unreachable, 1 to 7 Dec | 37 of 10,080 |
+| | Check | Goal | Result | Status |
+|---|---|---|---|---|
+| G1 | Session list after opening the link | 95% within 3 s | 133 of 161 within 3 s (median 2.0 s, p95 6.5 s) | not yet |
+| G2 | Typed key reaches the screen | median 0.1 s, none over 1.5 s | median 48 ms; 87 of 9,072 keys took over 1 s | not yet |
+| G3 | New terminal attaches | within 5 s | 114 of 114 | pass |
+| G4 | Reconnect lands in the same terminal | within 3 s, no reload | 112 of 114 within 3 s, never reloaded | not yet |
+| G5 | Ctrl+C stops the command | every time | 114 of 114 | pass |
+| G6 | Korean, emoji delete, history, copy | every time | Korean 111 of 114; the other three 114 of 114 | not yet |
+| G7 | Failures a person actually hits | zero a day | 693 in 7 days; the largest group, 244, is the Mac app failing to reach the server | not yet |
+| G8 | Agent chat round trip from the phone | reply arrives | 5 of 5 daily runs, reply in 7 to 24 s | pass |
 
-My target for the first open is 3 seconds at p95, and it is still missing that. Releases are also checked on a real iPhone and in Safari on an iOS simulator.
+Three of eight pass. The slow first opens in G1 line up with moments when the PC is busy and the gateway's event loop stalls for a few seconds, so that is what I am fixing now. The largest G7 group is the Mac app failing to reach the server, and I have not confirmed why yet. Over the same week the PC was unreachable for 37 of 10,080 minutes. Screen changes are also checked on a real iPhone and in Safari on an iOS simulator before release.
 
 The project started on 18 September 2026. It has 1,992 commits, about 166 a week over the last twelve weeks, and 497 test files. I use it every day. The source is private for now.
