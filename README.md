@@ -10,6 +10,24 @@ I work with several AI coding agents at once (Claude Code, Codex, Devin, OpenCod
   <img src="docs/desktop.png" width="520" alt="AllTerminal on desktop: the same session list next to the terminal pane">
 </p>
 
+## Why another remote-agent tool
+
+There are good open-source tools for driving one coding agent from a phone. My problem was different: I run many agents at once, on Windows and macOS, across several accounts that hit usage limits during the day. AllTerminal is built around that:
+
+1. **Windows and Mac in one list behind one address.** Native Windows ConPTY sessions and macOS tmux sessions show up side by side, and the entrance falls back to another machine when one is off.
+2. **Usage-limit failover that keeps the conversation.** When an agent window stops on a usage limit, it moves to an account with quota left and continues the same conversation, including typing "continue" for me.
+3. **Upgrades never kill a running agent.** The process that owns the terminals is replaced by draining it, never by restarting it.
+4. **Judged by real failures, not demos.** Every failure a person actually hit is logged, the target is zero a day, and releases are checked on a real iPhone.
+
+## Shipping pace
+
+| | |
+|---|---|
+| First commit | 18 Sep 2026 |
+| Commits | 1,992 (about 166 a week over the last 12 weeks) |
+| Test files | 497 |
+| Used daily | since September 2026 |
+
 ## What it does
 
 - **Same terminal, not a copy.** It attaches to the real PTY (tmux on macOS, ConPTY on Windows), so what I type on the phone goes into the process my desktop is running, and both screens stay in sync.
@@ -59,7 +77,7 @@ An hourly health check drives a phone-sized browser through these steps. Release
 
 ## Status
 
-I've used it every day since September 2026. Development is about 2,000 commits so far. The source is private for now, and this repository describes the project.
+The source is private for now, and this repository describes the project.
 
 ## Next, with Grok
 
