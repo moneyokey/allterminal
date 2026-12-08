@@ -50,4 +50,20 @@ AllTerminal has to pass eight checks before I sell it. I wrote the goals before 
 
 Three of eight pass. The slow first opens in G1 happen when the PC is busy and the gateway's event loop stalls for a few seconds, so that is what I am fixing now. The largest G7 group is the Mac app failing to reach the server, and I have not confirmed why yet. Over the same week the PC was unreachable for 37 of 10,080 minutes. Screen changes are also checked on a real iPhone and in Safari on an iOS simulator before release.
 
-The project started on 18 September 2026. It has 1,992 commits, about 166 a week over the last twelve weeks, and 497 test files. I use it every day. The source is private for now.
+## Still moving
+
+AllTerminal changes every day because I use it every day. Anything that gets in my way on the phone is logged with a screenshot, and most of those are fixed in the same week.
+
+| Week (2026) | Commits |
+|---|---|
+| 2 to 8 Nov | 93 |
+| 9 to 15 Nov | 123 |
+| 16 to 22 Nov | 190 |
+| 23 to 29 Nov | 264 |
+| 30 Nov to 6 Dec | 197 |
+
+The biggest change in the two weeks to 8 December was account failover. A window that stops on a usage limit now moves to an account with quota left and keeps going, and I can move every open window to another account in one step. Pins and names now follow a conversation when the agent clears or forks it, so the list no longer shows a ghost copy.
+
+The phone got most of the rest. A long press now selects text the way iOS does. The session list answers "not modified" when nothing changed; before that, an idle phone downloaded 4.3 MB every 15 seconds. A new check renders the same live list at four screen sizes and scores each one.
+
+The project started on 18 September 2026. It has 1,992 commits, about 166 a week over the last twelve weeks (counted on 8 December), and 497 test files. I use it every day. The source is private for now.
